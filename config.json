@@ -1,0 +1,12 @@
+{
+  "siteName": "Guia do Precatório",
+  "siteUrl": "https://guia-do-precatorio.vercel.app",
+  "indexable": false,
+  "whatsapp": "5561982768416",
+  "parceiro": "BSB Precatórios Ltda.",
+  "parceiroCnpj": "41.568.675/0001-19",
+  "leadEndpoint": "https://jbklisuueglelzzolrbo.supabase.co/functions/v1/site-lead",
+  "metaPixelId": "",
+  "ga4Id": "",
+  "autor": "Equipe Guia do Precatório"
+}
