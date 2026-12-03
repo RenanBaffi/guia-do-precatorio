@@ -12,6 +12,40 @@ Este arquivo orienta a tarefa agendada que pesquisa notícias e escreve posts no
 6. Crie um branch `post/AAAA-MM-DD`, faça commit e abra um **pull request** para `main` com título "Posts da semana AAAA-MM-DD". Na descrição do PR, liste cada post, as fontes consultadas (links) e qualquer dado que mereça conferência humana.
 7. Não faça merge. O Renan revisa a prévia da Vercel e aprova.
 
+## SEO: obrigatório em todo post
+
+O objetivo do blog é aparecer no Google para quem pesquisa sobre o próprio precatório. Cada post precisa ser pensado para uma busca real.
+
+**1. Escolha da palavra-chave (antes de escrever)**
+- Defina **uma palavra-chave principal** de cauda longa, do jeito que a pessoa digita. Exemplos: "precatório federal 2027 quando sai", "precatório TJSP fila 2027", "como consultar precatório no TRF1", "precatório de herdeiro como receber", "precatório alimentar prioridade".
+- Valide com WebSearch: veja os primeiros resultados e o que eles respondem. Escreva algo **mais completo e mais claro** que eles, com resposta direta logo no início.
+- Anote 3 a 6 **palavras secundárias** (variações e perguntas relacionadas, tipo "pessoas também perguntam").
+- **Não canibalize:** se já existe post mirando a mesma palavra-chave, atualize o existente em vez de criar outro.
+- Priorize, ao longo das semanas, pautas por **estado e tribunal** (TJSP, TJMG, TJRJ, TJRS, TJBA, TJPR, TJGO, TJDFT, TRF1 a TRF6) e por **perfil** (aposentado do INSS, servidor, herdeiro, idoso, doença grave). Esse tipo de busca tem pouca concorrência e muita intenção.
+
+**2. Onde a palavra-chave entra**
+- `seo` (title do Google): palavra-chave no começo, até 60 caracteres, com o ano quando fizer sentido.
+- `title` (H1): natural, com a palavra-chave.
+- `description`: até 155 caracteres, com a palavra-chave e um benefício ("veja quando sai", "simule grátis").
+- **Slug** (nome do arquivo): curto, só a palavra-chave, sem datas nem palavras vazias. Ex.: `precatorio-tjsp-fila.md`.
+- **Primeiro parágrafo:** palavra-chave nas primeiras 100 palavras, já respondendo a dúvida.
+- **Subtítulos ##:** escritos como as perguntas que as pessoas fazem, usando as palavras secundárias.
+- Campo `keyword:` no topo com a palavra-chave principal.
+
+**3. Estrutura que o Google gosta**
+- 900 a 1.500 palavras para guias; 600 a 900 para notícias.
+- Parágrafos curtos, listas, e uma **tabela** quando houver datas, valores ou comparação.
+- Termine com a seção `## Perguntas frequentes`, com 3 a 5 perguntas no formato `### Pergunta?` seguidas da resposta em 2 a 4 frases. O site transforma essa seção em dados estruturados (FAQ) automaticamente.
+- **Links internos:** no mínimo 3 para outros guias do blog, com texto-âncora descritivo (nunca "clique aqui"). Inclua sempre um link para `/quando-meu-precatorio-vai-ser-pago` (simulador).
+- **Links externos:** 1 a 3 para fontes oficiais (tribunal, CNJ, CJF, Planalto). Isso dá credibilidade.
+- Coloque o `[[CTA]]` depois da 2ª ou 3ª seção.
+
+**4. Atualização de posts antigos (também é SEO)**
+- Se a notícia da semana muda algo de um post existente (data, valor, regra), atualize esse post e preencha `updated: AAAA-MM-DD`. Conteúdo atualizado sobe no Google.
+
+**5. Checklist antes de abrir o PR**
+Confira e liste na descrição do PR: palavra-chave principal; title (caracteres); description (caracteres); slug; nº de links internos; FAQ presente; posts antigos atualizados.
+
 ## Formato do post
 
 ```
@@ -19,6 +53,7 @@ Este arquivo orienta a tarefa agendada que pesquisa notícias e escreve posts no
 title: Título claro, com a palavra precatório (até 70 caracteres)
 description: Resumo de 1 frase (até 160 caracteres) com o que a pessoa vai aprender
 seo: Título para o Google (até 60 caracteres)
+keyword: palavra-chave principal
 cat: federal | estadual | prazos | seguranca | venda | basico
 date: AAAA-MM-DD
 order: 50
@@ -32,7 +67,7 @@ Texto em Markdown. Use ## para seções. Coloque [[CTA]] em uma linha sozinha de
 ## Regras de escrita
 
 - Português do Brasil, frases curtas, sem juridiquês. Leitor: aposentado, servidor ou herdeiro que quer saber quando recebe.
-- 500 a 900 palavras. Abra respondendo a pergunta principal em 2 ou 3 frases.
+- Tamanho conforme a seção de SEO acima. Abra respondendo a pergunta principal em 2 ou 3 frases.
 - **Escreva com suas palavras.** Nunca copie trechos de notícias. Cite no máximo uma frase curta entre aspas por fonte, e só se for essencial.
 - Todo número, data e valor precisa vir de fonte consultada nesta execução. Na dúvida, não publique o número.
 - Não prometa datas de pagamento para casos individuais. Não dê conselho jurídico ou financeiro personalizado.

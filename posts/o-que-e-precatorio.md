@@ -2,7 +2,9 @@
 title: O que é precatório: o guia para quem tem um para receber
 description: Entenda de forma simples o que é um precatório, quem paga, quanto tempo demora e o que você pode fazer enquanto espera.
 seo: O que é precatório? Guia simples para quem tem um para receber
+keyword: o que é precatório
 cat: basico
+updated: 2026-12-02
 date: 2026-12-02
 order: 1
 related: quando-meu-precatorio-vai-ser-pago,rpv-ou-precatorio,golpe-do-precatorio
@@ -52,3 +54,14 @@ Pessoas com **60 anos ou mais**, com **doença grave** ou com **deficiência** t
 2. **Manter os dados atualizados** com o seu advogado, principalmente a conta bancária.
 3. **Desconfiar de qualquer cobrança.** O tribunal nunca pede depósito para liberar o pagamento. Leia [como evitar o golpe do precatório](/golpe-do-precatorio).
 4. **Avaliar a antecipação.** Quem não pode esperar pode vender o precatório para uma empresa e receber à vista, com desconto. Em [vender precatório](/vender-precatorio) mostramos quando isso compensa.
+
+## Perguntas frequentes
+
+### Precatório é dinheiro garantido?
+É um crédito reconhecido pela Justiça e que o governo é obrigado a pagar. A incerteza costuma ser o prazo, não o pagamento.
+
+### Herdeiro pode receber precatório?
+Sim. Se o titular morreu, os herdeiros se habilitam no processo para receber a parte de cada um.
+
+### Quem tem prioridade para receber precatório?
+Pessoas com 60 anos ou mais, com doença grave ou com deficiência recebem antes uma parcela do valor.

@@ -2,6 +2,7 @@
 title: "Golpe do precatório: como reconhecer e se proteger"
 description: Golpistas usam dados públicos de processos para pedir dinheiro em nome do tribunal ou do advogado. Veja os sinais e o que fazer.
 seo: Golpe do precatório - como reconhecer e se proteger
+keyword: golpe do precatório
 cat: seguranca
 date: 2026-11-29
 order: 6

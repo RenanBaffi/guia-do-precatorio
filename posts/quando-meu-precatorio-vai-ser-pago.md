@@ -2,7 +2,9 @@
 title: Quando meu precatório vai ser pago? Simulador e regras de 2027
 description: Veja a regra da data de corte de 1º de fevereiro, o calendário dos precatórios federais e estaduais e simule a previsão do seu.
 seo: Quando meu precatório vai ser pago? Simulador gratuito (2027)
+keyword: quando meu precatório vai ser pago
 cat: prazos
+updated: 2026-12-02
 date: 2026-12-02
 order: 2
 related: precatorio-federal,precatorio-estadual,vender-precatorio
@@ -45,3 +47,14 @@ Quem está no **regime comum** segue a mesma regra da data de corte. Quem está 
 ## Onde conferir a situação do seu
 
 No site do tribunal responsável (TRF, TJ ou TRT), procure a área de **consulta de precatórios e RPV**. Com o número do processo, você vê a data de apresentação, o ano do orçamento e, no regime especial, a posição na fila.
+
+## Perguntas frequentes
+
+### Qual é a data de corte do precatório em 2026?
+Desde a EC 136/2025, é 1º de fevereiro. Precatório apresentado até essa data entra no orçamento do ano seguinte e deve ser pago até 31 de dezembro dele.
+
+### A data que vale é a da expedição ou a da apresentação?
+A da apresentação ao tribunal (o recebimento do ofício requisitório). Em geral é próxima da expedição, mas pode haver diferença de alguns dias.
+
+### O simulador garante a data de pagamento?
+Não. Ele aplica as regras gerais da Constituição. Atrasos do ente, regime especial e discussões de cálculo podem mudar o prazo real.

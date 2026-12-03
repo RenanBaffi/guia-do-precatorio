@@ -2,6 +2,7 @@
 title: "RPV ou precatório: qual a diferença e qual sai mais rápido"
 description: Entenda os limites da RPV federal, estadual e municipal, o prazo de pagamento de cada um e quando vale renunciar ao excedente.
 seo: RPV ou precatório? Diferenças, limites e prazos
+keyword: diferença entre RPV e precatório
 cat: basico
 date: 2026-11-30
 order: 5

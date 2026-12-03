@@ -2,6 +2,7 @@
 title: "Vender precatório vale a pena? Como funciona e como fazer as contas"
 description: O que é a cessão de precatório, como é calculado o desconto, quando compensa vender e quando é melhor esperar o governo pagar.
 seo: Vender precatório vale a pena? Como funciona a cessão
+keyword: vender precatório vale a pena
 cat: venda
 date: 2026-11-28
 order: 7

@@ -2,7 +2,9 @@
 title: "Precatório estadual e municipal: regime especial, fila e prazos"
 description: Por que precatórios de estados e municípios demoram tanto, como funciona o regime especial, a correção pela EC 136/2025 e a situação de SP, RS e RJ.
 seo: Precatório estadual - fila, regime especial e prazos
+keyword: precatório estadual regime especial
 cat: estadual
+updated: 2026-12-02
 date: 2026-12-01
 order: 4
 related: quando-meu-precatorio-vai-ser-pago,vender-precatorio,golpe-do-precatorio
@@ -49,3 +51,17 @@ Para estados e municípios, a EC 136/2025 definiu atualização por **IPCA mais 
 ## Prioridades e acordos
 
 Credores com 60 anos ou mais, doença grave ou deficiência recebem antes uma parcela do valor. E, no regime especial, muitos tribunais abrem **editais de acordo**, nos quais o credor aceita um desconto (em geral de até 40%) para receber antes. Compare essa opção com a venda a uma empresa: às vezes uma paga mais que a outra. Explicamos em [vender precatório](/vender-precatorio).
+
+## Perguntas frequentes
+
+### Por que o precatório estadual demora tanto?
+Porque muitos estados estão no regime especial: pagam uma fatia fixa da receita (de 1% a 5%) para uma fila cronológica de dívidas antigas. Se a fila é grande, a espera passa de vários anos.
+
+### Como sei se meu estado está no regime especial?
+O Tribunal de Justiça do estado informa na página de precatórios, junto com a lista de ordem cronológica.
+
+### Existe prioridade para idosos no precatório estadual?
+Sim. Pessoas com 60 anos ou mais, com doença grave ou com deficiência recebem antes uma parte do valor, até o triplo do limite da RPV fixado pelo estado.
+
+### Vale a pena fazer acordo com o estado?
+Depende do desconto e do tempo de espera. Compare a proposta do edital de acordo com a de compra por uma empresa. Veja [como fazer a conta](/vender-precatorio).

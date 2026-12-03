@@ -2,7 +2,9 @@
 title: "Precatório federal: calendário de 2027, valores e como receber"
 description: Como funciona o precatório da União e do INSS, quando sai o pagamento de 2027, quanto está no orçamento e como sacar.
 seo: Precatório federal 2027 - calendário e como receber
+keyword: precatório federal 2027
 cat: federal
+updated: 2026-12-02
 date: 2026-12-01
 order: 3
 related: quando-meu-precatorio-vai-ser-pago,rpv-ou-precatorio,vender-precatorio
@@ -43,3 +45,17 @@ Idosos (60+), pessoas com doença grave e pessoas com deficiência recebem antes
 ## Vale a pena esperar?
 
 Para muitos credores federais, esperar é a melhor escolha, porque o prazo é curto e o valor é corrigido. A venda costuma fazer sentido para quem precisa do dinheiro já ou cujo precatório só entra no orçamento de 2028. As contas estão em [vender precatório](/vender-precatorio).
+
+## Perguntas frequentes
+
+### Quando sai o pagamento dos precatórios federais de 2027?
+Os precatórios apresentados até 1º de fevereiro de 2026 estão no orçamento de 2027. O calendário exato é divulgado pelo Conselho da Justiça Federal e pelos TRFs; em 2026, os pagamentos começaram em abril.
+
+### Meu precatório federal foi expedido em março de 2026. Quando recebo?
+Como passou da data de corte de 1º de fevereiro, ele entra no orçamento de 2028. Use o [simulador](/quando-meu-precatorio-vai-ser-pago) para conferir.
+
+### Onde consulto meu precatório federal?
+No site do TRF da sua região (TRF1 a TRF6), na área de consulta de precatórios e RPV, com o número do processo ou do precatório.
+
+### Preciso pagar alguma taxa para sacar?
+Não. O valor é depositado em conta judicial no Banco do Brasil ou na Caixa. Qualquer pedido de pagamento para liberar é [golpe](/golpe-do-precatorio).

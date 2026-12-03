@@ -2,6 +2,7 @@
 title: "Correção do precatório: IPCA, Selic e o que mudou com a EC 136/2025"
 description: Como o valor do precatório é atualizado enquanto você espera, o período sem juros e a nova regra para estados e municípios.
 seo: Correção do precatório - IPCA, Selic e EC 136/2025
+keyword: correção do precatório EC 136
 cat: prazos
 date: 2026-11-27
 order: 8

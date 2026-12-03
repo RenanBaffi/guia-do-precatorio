@@ -141,6 +141,7 @@ ${body}
 }
 
 const sitemap = [];
+const LASTMOD = {};
 function write(p, html) {
   const file = p === "/" ? "index.html" : p.slice(1) + ".html";
   fs.writeFileSync(path.join(OUT, file), html);
@@ -189,9 +190,13 @@ write("/", layout({
 // ---------- Simulador (página própria) e artigos ----------
 function articlePage(po) {
   const html = marked.parse(po.md).replace("<p>[[SIMULADOR]]</p>", simulator({ h: "h2" })).replace(/<p>\[\[CTA\]\]<\/p>/g, ctaBox());
+  const faqItems = [];
+  const fm = po.md.split(/^## Perguntas frequentes\s*$/m)[1];
+  if (fm) fm.split(/^## /m)[0].split(/^### /m).slice(1).forEach((blk) => { const i = blk.indexOf("\n"); const q = blk.slice(0, i).trim(); const a = marked.parse(blk.slice(i + 1).trim()); if (q && a) faqItems.push([q, a]); });
   const rel = (po.related || "").split(",").map((s) => s.trim()).filter((s) => postBy[s]).slice(0, 3);
-  const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: po.title, description: po.description, datePublished: po.date, dateModified: po.updated || po.date, author: { "@type": "Organization", name: C.autor }, publisher: { "@type": "Organization", name: C.siteName }, mainEntityOfPage: url("/" + po.slug), image: url("/og.png") },
+  const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: po.title, description: po.description, datePublished: po.date, dateModified: po.updated || po.date, author: { "@type": "Organization", name: C.autor }, publisher: { "@type": "Organization", name: C.siteName }, mainEntityOfPage: url("/" + po.slug), image: url("/og.png"), inLanguage: "pt-BR", keywords: po.keyword || undefined },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Início", item: url("/") }, { "@type": "ListItem", position: 2, name: "Artigos", item: url("/artigos") }, { "@type": "ListItem", position: 3, name: po.title }] }];
+  if (faqItems.length) ld.push(faqLd(faqItems));
   write("/" + po.slug, layout({
     pathName: "/" + po.slug, title: po.seo || `${po.title} | Guia do Precatório`, description: po.description, ogType: "article", ld,
     body: `<article class="wrap art">
@@ -204,6 +209,7 @@ function articlePage(po) {
 ${rel.length ? `<section class="wrap block"><h2 class="sec">Continue lendo</h2><div class="grid3">${rel.map((s) => card(postBy[s])).join("")}</div></section>` : ""}`,
   }));
 }
+posts.forEach((po) => { LASTMOD["/" + po.slug] = po.updated || po.date; });
 posts.forEach(articlePage);
 
 // ---------- Lista de artigos ----------
@@ -252,7 +258,7 @@ write("/politica-de-privacidade", layout({
 // ---------- 404, sitemap, robots, assets ----------
 fs.writeFileSync(path.join(OUT, "404.html"), layout({ pathName: "/404", title: "Página não encontrada | Guia do Precatório", description: "Página não encontrada.",
   body: `<section class="wrap block narrow"><h1 class="pageh">Página não encontrada</h1><p>Que tal <a href="/#simulador">simular seu precatório</a> ou ver <a href="/artigos">todos os artigos</a>?</p></section>` }));
-fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((p) => `<url><loc>${url(p)}</loc></url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((p) => `<url><loc>${url(p)}</loc>${LASTMOD[p] ? `<lastmod>${LASTMOD[p]}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, "robots.txt"), C.indexable ? `User-agent: *\nAllow: /\nSitemap: ${url("/sitemap.xml")}\n` : "User-agent: *\nDisallow: /\n");
 for (const f of fs.readdirSync(path.join(ROOT, "assets"))) fs.copyFileSync(path.join(ROOT, "assets", f), path.join(OUT, f));
 console.log(`ok: ${sitemap.length} páginas, ${posts.length} artigos`);
