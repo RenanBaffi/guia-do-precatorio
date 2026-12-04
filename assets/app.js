@@ -12,7 +12,33 @@
   KEYS.forEach(function (k) { if (qs.get(k)) { utm[k] = qs.get(k); got = true; } });
   try { if (got && ss) ss.setItem("g_utm", JSON.stringify(utm)); } catch (e) {}
   var landing = location.pathname; try { landing = (ss && ss.getItem("g_land")) || location.pathname; if (ss && !ss.getItem("g_land")) ss.setItem("g_land", location.pathname); } catch (e) {}
-  function track(ev, d) { try { window.fbq && window.fbq("track", ev, d || {}); } catch (e) {} try { window.gtag && window.gtag("event", ev, d || {}); } catch (e) {} }
+  // Google Analytics só carrega depois do aceite (LGPD)
+  var GA_NAME = { ViewContent: "simulacao_feita", Lead: "generate_lead", CompleteRegistration: "formulario_completo" };
+  var ls = null; try { ls = window.localStorage; } catch (e) {}
+  function gaLoad() {
+    if (!CFG.ga4 || window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", CFG.ga4);
+    var sc = document.createElement("script"); sc.async = true; sc.src = "https://www.googletagmanager.com/gtag/js?id=" + CFG.ga4; document.head.appendChild(sc);
+  }
+  var ck = document.querySelector(".ckbar");
+  function ckSet(v) { try { ls && ls.setItem("guia-cookies", v); } catch (e) {} if (ck) ck.hidden = true; document.body.classList.remove("ckon"); if (v === "ok") gaLoad(); }
+  if (CFG.ga4 && ck) {
+    var cv = null; try { cv = ls && ls.getItem("guia-cookies"); } catch (e) {}
+    if (cv === "ok") gaLoad(); else if (cv !== "no") { ck.hidden = false; document.body.classList.add("ckon"); }
+    ck.querySelector(".ckok").addEventListener("click", function () { ckSet("ok"); });
+    ck.querySelector(".ckno").addEventListener("click", function () { ckSet("no"); });
+    document.querySelectorAll(".ckprefs").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); ck.hidden = false; document.body.classList.add("ckon"); }); });
+  }
+  function track(ev, d) { try { window.fbq && window.fbq("track", ev, d || {}); } catch (e) {} try { window.gtag && window.gtag("event", GA_NAME[ev] || ev, d || {}); } catch (e) {} }
+  // clique em qualquer botão de WhatsApp vira evento (com o lugar do botão)
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"]'); if (!a) return;
+    try { window.gtag && window.gtag("event", "whatsapp_click", { local: (a.className || "link").split(" ")[0], pagina: location.pathname, transport_type: "beacon" }); } catch (err) {}
+    try { window.fbq && window.fbq("track", "Contact"); } catch (err) {}
+  });
 
   var NOW = new Date(), CY = NOW.getFullYear();
   var ENTE = { federal: "União / INSS", estadual: "Estado", df: "Distrito Federal", municipal: "Município" };

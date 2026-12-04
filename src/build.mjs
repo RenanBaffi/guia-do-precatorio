@@ -128,14 +128,15 @@ ${body}
     <div><a class="logo light" href="/">${LOGO}${WORD}</a>
     <p>Informação clara sobre precatórios federais, estaduais e municipais em todo o Brasil.</p></div>
     <div><h4>Guias</h4><a href="/o-que-e-precatorio">O que é precatório</a><a href="/quando-meu-precatorio-vai-ser-pago">Quando vou receber</a><a href="/precatorio-federal">Precatório federal</a><a href="/precatorio-estadual">Precatório estadual</a><a href="/rpv-ou-precatorio">RPV ou precatório</a></div>
-    <div><h4>Mais</h4><a href="/golpe-do-precatorio">Como evitar golpes</a><a href="/vender-precatorio">Vender precatório</a><a href="/artigos">Todos os artigos</a><a href="${WA("rodape")}" target="_blank" rel="noopener">WhatsApp (61) 98276-8416</a><a href="/sobre">Sobre e transparência</a><a href="/politica-de-privacidade">Privacidade</a></div>
+    <div><h4>Mais</h4><a href="/golpe-do-precatorio">Como evitar golpes</a><a href="/vender-precatorio">Vender precatório</a><a href="/artigos">Todos os artigos</a><a href="${WA("rodape")}" target="_blank" rel="noopener">WhatsApp (61) 98276-8416</a><a href="/sobre">Sobre e transparência</a><a href="/politica-de-privacidade">Privacidade</a>${C.ga4Id ? `<a href="#" class="ckprefs">Preferências de cookies</a>` : ""}</div>
   </div>
   <p class="disc"><b>Transparência:</b> o Guia do Precatório é um site informativo independente. Não é órgão público, tribunal nem escritório de advocacia, e o conteúdo não substitui a orientação de um advogado. Os pedidos de análise feitos aqui são atendidos pela empresa parceira ${esc(PARTNER)}, que compra precatórios. Você não é obrigado a vender nada.</p>
   <p class="legal">© ${new Date().getFullYear()} ${esc(C.siteName)}</p>
 </div></footer>
 <div class="mbar"><a class="mcta" href="/#simulador">Simular meu precatório</a><a class="mwa" href="${WA("barra-celular")}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${WA_SVG}</a></div>
 <a class="fabwa" href="${WA("flutuante")}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${WA_SVG}<span>Fale conosco</span></a>
-<script>window.GUIA=${JSON.stringify({ endpoint: C.leadEndpoint, whatsapp: C.whatsapp })}</script>
+${C.ga4Id ? `<div class="ckbar" hidden role="dialog" aria-label="Cookies"><p>Usamos cookies do Google Analytics para entender quais páginas ajudam mais. Nada é enviado sem o seu aceite. <a href="/politica-de-privacidade#cookies">Saiba mais</a></p><div><button type="button" class="ckno">Recusar</button><button type="button" class="ckok">Aceitar</button></div></div>` : ""}
+<script>window.GUIA=${JSON.stringify({ endpoint: C.leadEndpoint, whatsapp: C.whatsapp, ga4: C.ga4Id || "" })}</script>
 <script src="/app.js?v=${V}" defer></script>
 </body>
 </html>`;
@@ -248,11 +249,12 @@ write("/sobre", layout({
 write("/politica-de-privacidade", layout({
   pathName: "/politica-de-privacidade", title: "Política de privacidade | Guia do Precatório",
   description: "Como o Guia do Precatório trata os dados enviados pelo formulário de análise gratuita.",
-  body: `<article class="wrap art"><header><h1>Política de privacidade</h1><p class="byline">Atualizada em ${fmtDate("2026-12-02")}</p></header>
+  body: `<article class="wrap art"><header><h1>Política de privacidade</h1><p class="byline">Atualizada em ${fmtDate("2026-12-04")}</p></header>
   <div class="prose">
   <p><b>Simulador.</b> As respostas do simulador ficam no seu navegador. Elas só são enviadas se você preencher o formulário de análise.</p>
   <p><b>Formulário de análise.</b> Coletamos nome, WhatsApp, tipo de ente devedor, estado, ano, faixa de valor, o resultado da simulação e, se você informar, o número do processo e se você é titular, herdeiro ou advogado. Registramos também a página de origem e parâmetros de campanha (UTM).</p>
   <p><b>Para que usamos.</b> Para que a empresa parceira ${esc(PARTNER)} analise o seu precatório e fale com você pelo WhatsApp sobre a análise e uma eventual proposta de compra. A base legal é o seu consentimento, dado ao marcar a caixa do formulário (LGPD, art. 7º, I).</p>
+  <p id="cookies"><b>Cookies e estatísticas.</b> Se você aceitar no aviso de cookies, usamos o Google Analytics para contar visitas, saber de onde elas vêm e quais páginas, simulações e cliques no WhatsApp acontecem. Os dados são estatísticos, sem nome ou telefone. Se você recusar, nada é enviado. Você pode mudar a escolha a qualquer momento em "Preferências de cookies", no rodapé.</p>
   <p><b>Com quem compartilhamos.</b> Somente com a empresa parceira acima e com os fornecedores de tecnologia que hospedam o site e o sistema de atendimento. Não vendemos seus dados.</p>
   <p><b>Por quanto tempo.</b> Enquanto durar o atendimento e pelo prazo exigido por lei. Depois, os dados são apagados ou anonimizados.</p>
   <p><b>Seus direitos.</b> Você pode pedir acesso, correção ou exclusão dos seus dados, ou retirar o consentimento, a qualquer momento, pelo WhatsApp <a href="https://wa.me/${C.whatsapp}">+55 61 98276-8416</a>.</p>

@@ -99,3 +99,8 @@ input,select{width:100%;height:50px;border:1.5px solid #d8d2c6;border-radius:12p
 .fabwa{display:none}
 @media(min-width:900px){.mbar{display:none}.navwa{background:#1fa855;color:#fff!important;padding:9px 14px!important;border-radius:10px;font-weight:600}.fabwa{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;align-items:center;gap:8px;background:#1fa855;color:#fff;text-decoration:none;font-weight:600;padding:14px 18px;border-radius:99px;box-shadow:0 12px 28px rgba(0,0,0,.22)}.fabwa svg{width:26px;height:26px}body{padding-bottom:0}}
 .foot .cols a.logo{display:flex;margin-bottom:14px;padding:0}
+
+.ckbar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:40;background:#102a28;color:#eef5f3;border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;box-shadow:0 14px 34px rgba(0,0,0,.28);font-size:14px;line-height:1.45;max-width:760px;margin:0 auto}
+.ckbar[hidden]{display:none}.ckbar p{margin:0;flex:1 1 280px}.ckbar a{color:#ffb08f}.ckbar div{display:flex;gap:8px}
+.ckbar button{border:0;border-radius:10px;padding:10px 16px;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer}.ckbar .ckok{background:#ff7a45;color:#fff}.ckbar .ckno{background:transparent;color:#eef5f3;border:1px solid rgba(255,255,255,.35)}
+@media(min-width:900px){.ckbar{bottom:22px;right:240px;left:22px;margin:0}}
