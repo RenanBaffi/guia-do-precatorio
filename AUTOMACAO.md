@@ -31,6 +31,7 @@ O objetivo do blog é aparecer no Google para quem pesquisa sobre o próprio pre
 - **Primeiro parágrafo:** palavra-chave nas primeiras 100 palavras, já respondendo a dúvida.
 - **Subtítulos ##:** escritos como as perguntas que as pessoas fazem, usando as palavras secundárias.
 - Campo `keyword:` no topo com a palavra-chave principal.
+- Imagem de compartilhamento: o build gera sozinho `/og/<slug>.png` (título + tema + ilustração). Não precisa criar imagem. Se a ilustração do tema não combinar, use `art:` com `calendario`, `documento`, `escudo`, `moedas` ou `balanca`. Mantenha o título com até ~70 caracteres para caber bem na imagem.
 
 **3. Estrutura que o Google gosta**
 - 900 a 1.500 palavras para guias; 600 a 900 para notícias.
@@ -54,6 +55,7 @@ title: Título claro, com a palavra precatório (até 70 caracteres)
 description: Resumo de 1 frase (até 160 caracteres) com o que a pessoa vai aprender
 seo: Título para o Google (até 60 caracteres)
 keyword: palavra-chave principal
+# art: calendario   (opcional)
 cat: federal | estadual | prazos | seguranca | venda | basico
 date: AAAA-MM-DD
 order: 50

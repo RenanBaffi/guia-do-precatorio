@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { marked } from "marked";
+import { ogPng, ART_BY_CAT } from "./og.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const C = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
@@ -95,7 +96,7 @@ const faq = (items) => `<div class="faq">${items.map(([q, a]) => `<details><summ
 const faqLd = (items) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) });
 
 // ---------- Layout ----------
-function layout({ pathName, title, description, body, ld = [], ogType = "website" }) {
+function layout({ pathName, title, description, body, ld = [], ogType = "website", ogImage = "/og.png", ogAlt = "" }) {
   const nav = NAV.map(([u, t]) => `<a href="${u}"${u === pathName ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   const org = { "@context": "https://schema.org", "@type": "WebSite", name: C.siteName, url: url("/") };
   return `<!doctype html>
@@ -105,7 +106,7 @@ function layout({ pathName, title, description, body, ld = [], ogType = "website
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${C.indexable ? "" : '<meta name="robots" content="noindex,nofollow">\n'}<link rel="canonical" href="${url(pathName)}">
-<meta property="og:type" content="${ogType}"><meta property="og:site_name" content="${esc(C.siteName)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url(pathName)}"><meta property="og:image" content="${url("/og.png")}"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="${ogType}"><meta property="og:site_name" content="${esc(C.siteName)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url(pathName)}"><meta property="og:image" content="${url(ogImage)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(ogAlt || title)}"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b4f4a">
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,16 +190,20 @@ write("/", layout({
 
 // ---------- Simulador (página própria) e artigos ----------
 function articlePage(po) {
+  // imagem de compartilhamento do post (WhatsApp, Facebook, Google), gerada automaticamente
+  const ogFile = `/og/${po.slug}.png`;
+  fs.mkdirSync(path.join(OUT, "og"), { recursive: true });
+  fs.writeFileSync(path.join(OUT, ogFile), ogPng({ title: po.title, tag: CATS[po.cat] || "", art: po.art || ART_BY_CAT[po.cat] }));
   const html = marked.parse(po.md).replace("<p>[[SIMULADOR]]</p>", simulator({ h: "h2" })).replace(/<p>\[\[CTA\]\]<\/p>/g, ctaBox());
   const faqItems = [];
   const fm = po.md.split(/^## Perguntas frequentes\s*$/m)[1];
   if (fm) fm.split(/^## /m)[0].split(/^### /m).slice(1).forEach((blk) => { const i = blk.indexOf("\n"); const q = blk.slice(0, i).trim(); const a = marked.parse(blk.slice(i + 1).trim()); if (q && a) faqItems.push([q, a]); });
   const rel = (po.related || "").split(",").map((s) => s.trim()).filter((s) => postBy[s]).slice(0, 3);
-  const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: po.title, description: po.description, datePublished: po.date, dateModified: po.updated || po.date, author: { "@type": "Organization", name: C.autor }, publisher: { "@type": "Organization", name: C.siteName }, mainEntityOfPage: url("/" + po.slug), image: url("/og.png"), inLanguage: "pt-BR", keywords: po.keyword || undefined },
+  const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: po.title, description: po.description, datePublished: po.date, dateModified: po.updated || po.date, author: { "@type": "Organization", name: C.autor }, publisher: { "@type": "Organization", name: C.siteName }, mainEntityOfPage: url("/" + po.slug), image: { "@type": "ImageObject", url: url(ogFile), width: 1200, height: 630 }, inLanguage: "pt-BR", keywords: po.keyword || undefined },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Início", item: url("/") }, { "@type": "ListItem", position: 2, name: "Artigos", item: url("/artigos") }, { "@type": "ListItem", position: 3, name: po.title }] }];
   if (faqItems.length) ld.push(faqLd(faqItems));
   write("/" + po.slug, layout({
-    pathName: "/" + po.slug, title: po.seo || `${po.title} | Guia do Precatório`, description: po.description, ogType: "article", ld,
+    pathName: "/" + po.slug, title: po.seo || `${po.title} | Guia do Precatório`, description: po.description, ogType: "article", ld, ogImage: ogFile, ogAlt: po.title,
     body: `<article class="wrap art">
   <nav class="crumbs"><a href="/">Início</a> › <a href="/artigos">Artigos</a> › <span>${esc(CATS[po.cat] || po.cat)}</span></nav>
   <header><span class="tag">${esc(CATS[po.cat] || po.cat)}</span><h1>${esc(po.title)}</h1><p class="lead">${esc(po.description)}</p>

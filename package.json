@@ -6,7 +6,9 @@
     "build": "node src/build.mjs"
   },
   "dependencies": {
-    "marked": "^12.0.2"
+    "@resvg/resvg-js": "^2.6.2",
+    "marked": "^12.0.2",
+    "opentype.js": "^2.0.0"
   },
   "engines": {
     "node": ">=18"
