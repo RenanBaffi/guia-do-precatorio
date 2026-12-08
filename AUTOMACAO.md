@@ -10,7 +10,7 @@ Este arquivo orienta a tarefa agendada que pesquisa notícias e escreve posts no
 4. Escreva cada post como `posts/<slug>.md`, com o formato abaixo.
 5. Rode `npm install && npm run build` e confira que termina com `ok:` sem erro.
 6. Crie um branch `post/AAAA-MM-DD`, faça commit e abra um **pull request** para `main` com título "Posts da semana AAAA-MM-DD". Na descrição do PR, liste cada post, as fontes consultadas (links) e qualquer dado que mereça conferência humana.
-7. Não faça merge. O Renan revisa a prévia da Vercel e aprova.
+7. Não faça merge por conta própria. O Renan lê a prévia da Vercel e responde no chat da execução: só depois de ele aprovar ali, faça o merge (squash) pela API. Se ele aprovar só parte dos posts, tire os outros do branch antes do merge. Se pedir ajustes, faça, rode o build, envie e mande a nova prévia para nova aprovação.
 
 ## SEO: obrigatório em todo post
 
