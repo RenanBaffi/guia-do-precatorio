@@ -4,7 +4,7 @@ description: Veja a regra da data de corte de 1º de fevereiro, o calendário do
 seo: Quando meu precatório vai ser pago? Simulador gratuito (2027)
 keyword: quando meu precatório vai ser pago
 cat: prazos
-updated: 2026-12-02
+updated: 2026-12-14
 date: 2026-12-02
 order: 2
 related: precatorio-federal,precatorio-estadual,vender-precatorio
@@ -30,7 +30,7 @@ Se o precatório chegou depois da data de corte, ele pula um ano. Assim:
 
 ## Federal: a União costuma pagar no começo do ano
 
-O governo federal geralmente paga em dia e de uma vez. Em 2026, os tribunais regionais federais começaram a liberar os valores em abril. Para 2027, já estão no orçamento R$ 44,9 bilhões em precatórios, referentes a 117.855 requisições apresentadas até 1º de fevereiro de 2026. Mais detalhes em [precatório federal](/precatorio-federal).
+O governo federal geralmente paga em dia e de uma vez. Em 2026, os tribunais regionais federais começaram a liberar os valores em abril. Para 2027, já estão no orçamento R$ 44,9 bilhões em precatórios, referentes a 117.855 requisições apresentadas até 1º de fevereiro de 2026. Mais detalhes em [precatório federal](/precatorio-federal). Desde a [Emenda 143/2026](/emenda-143-precatorios), precatórios federais sob verificação no CNJ ou de elevado valor podem ter prazo diferente do que o simulador mostra.
 
 ## Estados e municípios: depende do regime
 

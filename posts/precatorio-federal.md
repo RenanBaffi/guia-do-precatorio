@@ -4,7 +4,7 @@ description: Como funciona o precatório da União e do INSS, quando sai o pagam
 seo: Precatório federal 2027 - calendário e como receber
 keyword: precatório federal 2027
 cat: federal
-updated: 2026-12-02
+updated: 2026-12-14
 date: 2026-12-01
 order: 3
 related: quando-meu-precatorio-vai-ser-pago,rpv-ou-precatorio,vender-precatorio
@@ -18,6 +18,8 @@ Precatórios federais apresentados até **1º de fevereiro de 2026** entram no o
 O calendário de liberação é definido a cada ano pelo Conselho da Justiça Federal e pelos tribunais. Em 2026, os pagamentos começaram em abril, e alguns tribunais, como o TRF4, liberaram a partir de 15 de abril. A tendência é que 2027 siga um calendário parecido, no primeiro semestre.
 
 Se o seu foi apresentado **depois de 1º de fevereiro de 2026**, ele entra no orçamento de 2028.
+
+**Atenção à Emenda 143/2026:** promulgada em dezembro de 2026, ela permite suspender o pagamento de precatórios federais que passem por verificação de regularidade no CNJ e cria uma câmara de conciliação com desconto para os de elevado valor. A maioria dos credores segue a regra acima. Entenda em [Emenda 143 e precatórios](/emenda-143-precatorios).
 
 [[CTA]]
 
