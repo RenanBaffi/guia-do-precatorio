@@ -8,5 +8,8 @@
   "leadEndpoint": "https://jbklisuueglelzzolrbo.supabase.co/functions/v1/site-lead",
   "metaPixelId": "",
   "ga4Id": "G-P6FLYLMEGY",
-  "autor": "Equipe Guia do Precatório"
+  "autor": "Equipe Guia do Precatório",
+  "googleAdsId": "",
+  "googleAdsLeadLabel": "",
+  "googleAdsWhatsappLabel": ""
 }

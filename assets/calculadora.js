@@ -101,6 +101,7 @@ var WHATSAPP_NUMBER = "5561982768416";
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: "calculadora_lead", ente_devedor: calc.ente, destino: body.destino });
         try { window.gtag && window.gtag("event", "generate_lead", { content_name: "calculadora", destino: body.destino }); } catch (x) {}
+        window.guiaAdsConv && window.guiaAdsConv((window.GUIA || {}).adsLead);
       })
       .catch(function (x) { console.error("Calculadora: não foi possível registrar o lead", x); })
       .then(function () { mostrar(nome); b.disabled = false; b.textContent = "Ver o resultado"; });

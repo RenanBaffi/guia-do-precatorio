@@ -21,6 +21,7 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
     window.gtag("config", CFG.ga4);
+    if (CFG.ads) window.gtag("config", CFG.ads); // Google Ads (conversões e remarketing), só com aceite
     var sc = document.createElement("script"); sc.async = true; sc.src = "https://www.googletagmanager.com/gtag/js?id=" + CFG.ga4; document.head.appendChild(sc);
   }
   var ck = document.querySelector(".ckbar");
@@ -32,12 +33,15 @@
     ck.querySelector(".ckno").addEventListener("click", function () { ckSet("no"); });
     document.querySelectorAll(".ckprefs").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); ck.hidden = false; document.body.classList.add("ckon"); }); });
   }
+  // conversão do Google Ads (só dispara se o ID e o rótulo estiverem no config.json e o visitante aceitou cookies)
+  window.guiaAdsConv = function (label, extra) { try { if (window.gtag && CFG.ads && label) window.gtag("event", "conversion", Object.assign({ send_to: CFG.ads + "/" + label }, extra || {})); } catch (e) {} };
   function track(ev, d) { try { window.fbq && window.fbq("track", ev, d || {}); } catch (e) {} try { window.gtag && window.gtag("event", GA_NAME[ev] || ev, d || {}); } catch (e) {} }
   // clique em qualquer botão de WhatsApp vira evento (com o lugar do botão)
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href*="wa.me"]'); if (!a) return;
     try { window.gtag && window.gtag("event", "whatsapp_click", { local: (a.className || "link").split(" ")[0], pagina: location.pathname, transport_type: "beacon" }); } catch (err) {}
     try { window.fbq && window.fbq("track", "Contact"); } catch (err) {}
+    window.guiaAdsConv(CFG.adsWa);
   });
 
   var NOW = new Date(), CY = NOW.getFullYear();
@@ -133,6 +137,7 @@
         .then(function (r) {
           st = { lead_id: r.lead_id, token: r.token, name: name };
           track("Lead", { content_name: "guia-analise" });
+          window.guiaAdsConv(CFG.adsLead);
           f1.hidden = true; f2.hidden = false; lf.querySelector(".lfh").hidden = true;
           return post(Object.assign({ step: 2, lead_id: st.lead_id, token: st.token }, simData())).catch(function () {});
         })
