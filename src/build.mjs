@@ -13,7 +13,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const url = (p) => C.siteUrl.replace(/\/$/, "") + (p === "/" ? "/" : p);
-const V = (() => { const h = crypto.createHash("md5"); for (const f of ["styles.css", "app.js", "calculadora.js"]) h.update(fs.readFileSync(path.join(ROOT, "assets", f))); return h.digest("hex").slice(0, 8); })();
+const V = (() => { const h = crypto.createHash("md5"); for (const f of ["styles.css", "app.js", "calculadora.js", "lp.js"]) h.update(fs.readFileSync(path.join(ROOT, "assets", f))); return h.digest("hex").slice(0, 8); })();
 const fmtDate = (d) => new Date(d + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
 const PARTNER = `${C.parceiro} (CNPJ ${C.parceiroCnpj})`;
 
@@ -98,7 +98,7 @@ const faq = (items) => `<div class="faq">${items.map(([q, a]) => `<details><summ
 const faqLd = (items) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) });
 
 // ---------- Layout ----------
-function layout({ pathName, title, description, body, ld = [], ogType = "website", ogImage = "/og.png", ogAlt = "", scripts = [] }) {
+function layout({ pathName, title, description, body, ld = [], ogType = "website", ogImage = "/og.png", ogAlt = "", scripts = [], lp = false }) {
   const nav = NAV.map(([u, t]) => `<a href="${u}"${u === pathName ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   const org = { "@context": "https://schema.org", "@type": "WebSite", name: C.siteName, url: url("/") };
   return `<!doctype html>
@@ -107,7 +107,7 @@ function layout({ pathName, title, description, body, ld = [], ogType = "website
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${C.indexable ? "" : '<meta name="robots" content="noindex,nofollow">\n'}<link rel="canonical" href="${url(pathName)}">
+${C.indexable && !lp ? "" : '<meta name="robots" content="noindex,nofollow">\n'}<link rel="canonical" href="${url(pathName)}">
 <meta property="og:type" content="${ogType}"><meta property="og:site_name" content="${esc(C.siteName)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url(pathName)}"><meta property="og:image" content="${url(ogImage)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(ogAlt || title)}"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b4f4a">
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -119,8 +119,8 @@ ${C.indexable ? "" : '<meta name="robots" content="noindex,nofollow">\n'}<link r
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/">${LOGO}${WORD}</a>
-  <button class="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
-  <nav class="nav" id="menu">${nav}<a class="navwa" href="${WA("topo")}" target="_blank" rel="noopener">${WA_SVG} WhatsApp</a></nav>
+  ${lp ? `<nav class="nav lpnav"><a class="navwa" href="${WA("lp-topo")}" target="_blank" rel="noopener">${WA_SVG} WhatsApp</a></nav>` : `<button class="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
+  <nav class="nav" id="menu">${nav}<a class="navwa" href="${WA("topo")}" target="_blank" rel="noopener">${WA_SVG} WhatsApp</a></nav>`}
 </div></header>
 <main>
 ${body}
@@ -135,10 +135,10 @@ ${body}
   <p class="disc"><b>Transparência:</b> o Guia do Precatório é um site informativo independente. Não é órgão público, tribunal nem escritório de advocacia, e o conteúdo não substitui a orientação de um advogado. Os pedidos de análise feitos aqui são atendidos pela empresa parceira ${esc(PARTNER)}, que compra precatórios. Você não é obrigado a vender nada.</p>
   <p class="legal">© ${new Date().getFullYear()} ${esc(C.siteName)}</p>
 </div></footer>
-<div class="mbar"><a class="mcta" href="/#simulador">Simular meu precatório</a><a class="mwa" href="${WA("barra-celular")}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${WA_SVG}</a></div>
+<div class="mbar"><a class="mcta" href="${lp ? "#proposta" : "/#simulador"}">${lp ? "Receber minha proposta" : "Simular meu precatório"}</a><a class="mwa" href="${WA("barra-celular")}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${WA_SVG}</a></div>
 <a class="fabwa" href="${WA("flutuante")}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${WA_SVG}<span>Fale conosco</span></a>
 ${C.ga4Id ? `<div class="ckbar" hidden role="dialog" aria-label="Cookies"><p>Usamos cookies do Google Analytics para entender quais páginas ajudam mais. Nada é enviado sem o seu aceite. <a href="/politica-de-privacidade#cookies">Saiba mais</a></p><div><button type="button" class="ckno">Recusar</button><button type="button" class="ckok">Aceitar</button></div></div>` : ""}
-<script>window.GUIA=${JSON.stringify({ endpoint: C.leadEndpoint, whatsapp: C.whatsapp, ga4: C.ga4Id || "" })}</script>
+<script>window.GUIA=${JSON.stringify({ endpoint: C.leadEndpoint, whatsapp: C.whatsapp, ga4: C.ga4Id || "", ads: C.googleAdsId || "", adsLead: C.googleAdsLeadLabel || "", adsWa: C.googleAdsWhatsappLabel || "" })}</script>
 <script src="/app.js?v=${V}" defer></script>${scripts.map((f) => `\n<script src="/${f}?v=${V}" defer></script>`).join("")}
 </body>
 </html>`;
@@ -146,10 +146,10 @@ ${C.ga4Id ? `<div class="ckbar" hidden role="dialog" aria-label="Cookies"><p>Usa
 
 const sitemap = [];
 const LASTMOD = {};
-function write(p, html) {
+function write(p, html, { noSitemap = false } = {}) {
   const file = p === "/" ? "index.html" : p.slice(1) + ".html";
   fs.writeFileSync(path.join(OUT, file), html);
-  sitemap.push(p);
+  if (!noSitemap) sitemap.push(p);
 }
 
 // ---------- Home ----------
@@ -296,6 +296,66 @@ const CALC_FAQ = [
 </section>
 <section class="wrap block"><div class="grid3">${["vender-precatorio", "golpe-do-precatorio", "correcao-do-precatorio"].filter((s) => postBy[s]).map((s) => card(postBy[s])).join("")}</div></section>`,
   }));
+}
+
+
+// ---------- Landing page dos anúncios (Google Ads): /proposta-precatorio ----------
+// Página enxuta, sem menu, fora do sitemap e com noindex (só recebe tráfego pago).
+const LP_FAQ = [
+  ["Preciso pagar alguma coisa?", "Não. A análise é gratuita e você não paga nada em nenhuma etapa. Quem pede depósito, taxa ou custas para liberar ou vender precatório está aplicando um <a href=\"/golpe-do-precatorio\">golpe</a>."],
+  ["Quais precatórios são analisados?", "Precatórios federais (União, INSS) e precatórios contra o Distrito Federal e o Estado de Goiás, processados no TJDFT, no TJGO, no TRF1 ou nos TRTs da 10ª e 18ª Regiões."],
+  ["Como recebo o dinheiro?", "A venda é feita por escritura pública de cessão, assinada em cartório. O valor combinado e a data de pagamento ficam escritos na escritura."],
+  ["Sou obrigado a vender depois da análise?", "Não. Você recebe a proposta e decide com calma. Pode comparar com a previsão de pagamento do governo e com acordos diretos do tribunal."],
+];
+{
+  write("/proposta-precatorio", layout({
+    lp: true, pathName: "/proposta-precatorio",
+    title: "Venda seu precatório do DF ou de Goiás e receba à vista | Guia do Precatório",
+    description: "Análise gratuita e proposta por escrito para precatórios federais, do Distrito Federal e do Estado de Goiás. Pagamento à vista na escritura.",
+    scripts: ["lp.js"],
+    ld: [faqLd(LP_FAQ)],
+    body: `<section class="hero lphero"><div class="wrap herogrid">
+  <div class="herotext">
+    <p class="kicker">Precatório federal · Distrito Federal · Goiás</p>
+    <h1>Receba seu precatório à vista, sem esperar a fila</h1>
+    <p class="lead">Análise gratuita do seu precatório e proposta por escrito, com o valor à vista e a data de pagamento. Você só decide depois de ver o número.</p>
+    <ul class="ticks lpticks"><li>Análise grátis e sem compromisso</li><li>Pagamento à vista, na escritura em cartório</li><li>Você não paga nada em nenhuma etapa</li><li>União, INSS, GDF e Estado de Goiás</li></ul>
+  </div>
+  <div class="sim lpform" id="proposta">
+    <div class="simhead"><span class="pill">Análise gratuita</span><h2>Quanto vale o seu precatório hoje?</h2><p>Preencha em 30 segundos. Um especialista chama você no WhatsApp.</p></div>
+    <form class="lf1" novalidate>
+      <div class="field"><label for="lnome">Seu nome</label><input id="lnome" name="nome" autocomplete="name" placeholder="Nome completo"></div>
+      <div class="field"><label for="lwa">WhatsApp</label><input id="lwa" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 99999-9999"></div>
+      <div class="field"><label for="lente">Quem deve pagar o precatório?</label><select id="lente" name="ente"><option value="">Selecione</option><option value="uniao">União ou INSS (federal)</option><option value="df">Distrito Federal (GDF)</option><option value="goias">Estado de Goiás</option><option value="municipio">Município</option><option value="nao_sei">Não sei</option></select></div>
+      <div class="field"><label for="lfaixa">Valor aproximado</label><select id="lfaixa" name="faixa"><option value="">Selecione</option><option value="ate50">Até R$ 50 mil</option><option value="50a150">R$ 50 mil a 150 mil</option><option value="150a500">R$ 150 mil a 500 mil</option><option value="500a1m">R$ 500 mil a 1 milhão</option><option value="acima1m">Acima de R$ 1 milhão</option><option value="nao_sei">Não sei</option></select></div>
+      <div class="hp" aria-hidden="true"><label>Não preencha<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="consent"><input type="checkbox" name="consent"> <span>Aceito ser contatado pela <b>${esc(C.parceiro)}</b>, empresa parceira do Guia que faz as análises, e li a <a href="/politica-de-privacidade" target="_blank">política de privacidade</a>.</span></label>
+      <div class="ferr" role="alert"></div>
+      <button class="btn btn-main" type="submit">Quero minha proposta grátis</button>
+    </form>
+    <div class="done" hidden tabindex="-1"><div class="ok">✓</div><h3>Recebemos!</h3><p>Um especialista vai chamar você no WhatsApp. Se preferir, adiante a conversa agora:</p>
+      <a class="btn btn-wa" href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">${WA_SVG} Falar agora no WhatsApp</a></div>
+    <p class="secure">🔒 Ninguém vai pedir dinheiro para "liberar" seu precatório. Isso é golpe.</p>
+  </div>
+</div></section>
+<section class="steps"><div class="wrap">
+  <h2 class="sec">Como funciona</h2>
+  <ol class="timeline">
+    <li><b>Análise gratuita</b><span>Conferimos o processo, o valor atualizado e a posição na fila.</span></li>
+    <li><b>Proposta por escrito</b><span>Você recebe o valor à vista e a data de pagamento, sem compromisso.</span></li>
+    <li><b>Escritura no cartório</b><span>A venda é formalizada por escritura pública de cessão.</span></li>
+    <li><b>Dinheiro na conta</b><span>O pagamento cai na sua conta, na data escrita na escritura.</span></li>
+  </ol>
+</div></section>
+<section class="wrap block narrow prose">
+  <h2>Vale a pena vender o seu precatório?</h2>
+  <p>Depende de quanto tempo falta para o governo pagar e de quanto o dinheiro vale para você hoje. Precatórios contra o <b>Distrito Federal</b> e o <b>Estado de Goiás</b> estão no regime especial: não têm data fixa e são pagos por uma fila cronológica. Precatórios federais seguem o orçamento do ano seguinte. Na análise, mostramos a previsão do seu e a proposta lado a lado, para você comparar.</p>
+  <p>Quer entender antes? Leia <a href="/vender-precatorio-df">vender precatório no DF</a>, <a href="/vender-precatorio-goias">vender precatório em Goiás</a> ou <a href="/antecipar-precatorio-federal">antecipar precatório federal</a>.</p>
+  <h2>Perguntas frequentes</h2>
+  ${faq(LP_FAQ)}
+  <p><a class="btn btn-main" href="#proposta">Quero minha proposta grátis</a></p>
+</section>`,
+  }), { noSitemap: true });
 }
 
 // ---------- Lista de artigos ----------
