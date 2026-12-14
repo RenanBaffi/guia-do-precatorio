@@ -5,6 +5,7 @@ seo: Vender precatório vale a pena? Como funciona a cessão
 keyword: vender precatório vale a pena
 cat: venda
 date: 2026-11-28
+updated: 2026-12-14
 order: 7
 related: quando-meu-precatorio-vai-ser-pago,golpe-do-precatorio,precatorio-estadual
 ---
@@ -42,6 +43,13 @@ Compare o valor à vista com o que você receberia depois, considerando o tempo.
 5. **Comunicação ao tribunal**, para registrar o novo titular.
 
 Você não paga nada em nenhuma etapa. Se alguém pedir dinheiro, é golpe.
+
+## Guias por região e por tipo
+
+- [Vender precatório no DF](/vender-precatorio-df): GDF, TJDFT e acordo direto
+- [Vender precatório em Goiás](/vender-precatorio-goias): Estado, municípios e TJGO
+- [Antecipar precatório federal](/antecipar-precatorio-federal): União e INSS
+- [Deságio do precatório](/desagio-precatorio) e [cessão de precatório passo a passo](/cessao-de-precatorio)
 
 ## A análise do Guia
 
