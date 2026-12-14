@@ -13,7 +13,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const url = (p) => C.siteUrl.replace(/\/$/, "") + (p === "/" ? "/" : p);
-const V = (() => { const h = crypto.createHash("md5"); for (const f of ["styles.css", "app.js"]) h.update(fs.readFileSync(path.join(ROOT, "assets", f))); return h.digest("hex").slice(0, 8); })();
+const V = (() => { const h = crypto.createHash("md5"); for (const f of ["styles.css", "app.js", "calculadora.js"]) h.update(fs.readFileSync(path.join(ROOT, "assets", f))); return h.digest("hex").slice(0, 8); })();
 const fmtDate = (d) => new Date(d + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
 const PARTNER = `${C.parceiro} (CNPJ ${C.parceiroCnpj})`;
 
@@ -21,7 +21,7 @@ const LOGO = `<svg class="mark" viewBox="0 0 64 64" width="42" height="42" aria-
 const WORD = `<span class="word"><small>Guia do</small><b>Precatório</b></span>`;
 const WA_SVG = `<svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6S23 3 16 3Zm0 23.2c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.3 9.8 10.1 5 16 5s10.6 4.8 10.6 10.6S21.9 26.2 16 26.2Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5l-.2-.3Z"/></svg>`;
 const WA = (place) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent("Olá! Vim pelo Guia do Precatório e quero tirar uma dúvida sobre o meu precatório.")}" data-place="${place}`;
-const NAV = [["/quando-meu-precatorio-vai-ser-pago", "Simulador"], ["/precatorio-federal", "Federal"], ["/precatorio-estadual", "Estadual"], ["/artigos", "Artigos"], ["/sobre", "Sobre"]];
+const NAV = [["/quando-meu-precatorio-vai-ser-pago", "Simulador"], ["/calculadora-de-precatorio", "Calculadora"], ["/precatorio-federal", "Federal"], ["/precatorio-estadual", "Estadual"], ["/artigos", "Artigos"], ["/sobre", "Sobre"]];
 
 // ---------- Posts ----------
 const CATS = { basico: "Primeiros passos", federal: "Federal", estadual: "Estadual e municipal", prazos: "Prazos e regras", seguranca: "Segurança", venda: "Antecipar ou esperar" };
@@ -91,12 +91,14 @@ function leadForm() {
   <p class="secure">🔒 Ninguém vai pedir dinheiro para "liberar" seu precatório. Isso é golpe.</p>
 </div>`;
 }
+// Chamada para a calculadora: escreva [[CALCULADORA]] numa linha sozinha do post para inserir
+const calcCta = () => `<aside class="ctabox calccta"><div><b>Quanto vale o seu precatório à vista?</b><span>Calcule a faixa de valor para venda antecipada em 1 minuto.</span></div><a class="btn btn-main" href="/calculadora-de-precatorio">Calcular agora</a></aside>`;
 const ctaBox = () => `<aside class="ctabox"><div><b>Quer saber quando o seu sai?</b><span>Faça a simulação gratuita em 1 minuto.</span></div><a class="btn btn-main" href="/#simulador">Simular agora</a></aside>`;
 const faq = (items) => `<div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a}</div></details>`).join("")}</div>`;
 const faqLd = (items) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) });
 
 // ---------- Layout ----------
-function layout({ pathName, title, description, body, ld = [], ogType = "website", ogImage = "/og.png", ogAlt = "" }) {
+function layout({ pathName, title, description, body, ld = [], ogType = "website", ogImage = "/og.png", ogAlt = "", scripts = [] }) {
   const nav = NAV.map(([u, t]) => `<a href="${u}"${u === pathName ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   const org = { "@context": "https://schema.org", "@type": "WebSite", name: C.siteName, url: url("/") };
   return `<!doctype html>
@@ -128,7 +130,7 @@ ${body}
     <div><a class="logo light" href="/">${LOGO}${WORD}</a>
     <p>Informação clara sobre precatórios federais, estaduais e municipais em todo o Brasil.</p></div>
     <div><h4>Guias</h4><a href="/o-que-e-precatorio">O que é precatório</a><a href="/quando-meu-precatorio-vai-ser-pago">Quando vou receber</a><a href="/precatorio-federal">Precatório federal</a><a href="/precatorio-estadual">Precatório estadual</a><a href="/rpv-ou-precatorio">RPV ou precatório</a></div>
-    <div><h4>Mais</h4><a href="/golpe-do-precatorio">Como evitar golpes</a><a href="/vender-precatorio">Vender precatório</a><a href="/artigos">Todos os artigos</a><a href="${WA("rodape")}" target="_blank" rel="noopener">WhatsApp (61) 98276-8416</a><a href="/sobre">Sobre e transparência</a><a href="/politica-de-privacidade">Privacidade</a>${C.ga4Id ? `<a href="#" class="ckprefs">Preferências de cookies</a>` : ""}</div>
+    <div><h4>Mais</h4><a href="/calculadora-de-precatorio">Calculadora de precatório</a><a href="/golpe-do-precatorio">Como evitar golpes</a><a href="/vender-precatorio">Vender precatório</a><a href="/artigos">Todos os artigos</a><a href="${WA("rodape")}" target="_blank" rel="noopener">WhatsApp (61) 98276-8416</a><a href="/sobre">Sobre e transparência</a><a href="/politica-de-privacidade">Privacidade</a>${C.ga4Id ? `<a href="#" class="ckprefs">Preferências de cookies</a>` : ""}</div>
   </div>
   <p class="disc"><b>Transparência:</b> o Guia do Precatório é um site informativo independente. Não é órgão público, tribunal nem escritório de advocacia, e o conteúdo não substitui a orientação de um advogado. Os pedidos de análise feitos aqui são atendidos pela empresa parceira ${esc(PARTNER)}, que compra precatórios. Você não é obrigado a vender nada.</p>
   <p class="legal">© ${new Date().getFullYear()} ${esc(C.siteName)}</p>
@@ -137,7 +139,7 @@ ${body}
 <a class="fabwa" href="${WA("flutuante")}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${WA_SVG}<span>Fale conosco</span></a>
 ${C.ga4Id ? `<div class="ckbar" hidden role="dialog" aria-label="Cookies"><p>Usamos cookies do Google Analytics para entender quais páginas ajudam mais. Nada é enviado sem o seu aceite. <a href="/politica-de-privacidade#cookies">Saiba mais</a></p><div><button type="button" class="ckno">Recusar</button><button type="button" class="ckok">Aceitar</button></div></div>` : ""}
 <script>window.GUIA=${JSON.stringify({ endpoint: C.leadEndpoint, whatsapp: C.whatsapp, ga4: C.ga4Id || "" })}</script>
-<script src="/app.js?v=${V}" defer></script>
+<script src="/app.js?v=${V}" defer></script>${scripts.map((f) => `\n<script src="/${f}?v=${V}" defer></script>`).join("")}
 </body>
 </html>`;
 }
@@ -195,7 +197,7 @@ function articlePage(po) {
   const ogFile = `/og/${po.slug}.png`;
   fs.mkdirSync(path.join(OUT, "og"), { recursive: true });
   fs.writeFileSync(path.join(OUT, ogFile), ogPng({ title: po.title, tag: CATS[po.cat] || "", art: po.art || ART_BY_CAT[po.cat] }));
-  const html = marked.parse(po.md).replace("<p>[[SIMULADOR]]</p>", simulator({ h: "h2" })).replace(/<p>\[\[CTA\]\]<\/p>/g, ctaBox());
+  const html = marked.parse(po.md).replace("<p>[[SIMULADOR]]</p>", simulator({ h: "h2" })).replace(/<p>\[\[CTA\]\]<\/p>/g, ctaBox()).replace(/<p>\[\[CALCULADORA\]\]<\/p>/g, calcCta());
   const faqItems = [];
   const fm = po.md.split(/^## Perguntas frequentes\s*$/m)[1];
   if (fm) fm.split(/^## /m)[0].split(/^### /m).slice(1).forEach((blk) => { const i = blk.indexOf("\n"); const q = blk.slice(0, i).trim(); const a = marked.parse(blk.slice(i + 1).trim()); if (q && a) faqItems.push([q, a]); });
@@ -217,6 +219,84 @@ ${rel.length ? `<section class="wrap block"><h2 class="sec">Continue lendo</h2><
 }
 posts.forEach((po) => { LASTMOD["/" + po.slug] = po.updated || po.date; });
 posts.forEach(articlePage);
+
+
+// ---------- Calculadora de valor (venda antecipada) ----------
+const CALC_FAQ = [
+  ["O valor da calculadora é uma proposta?", "Não. É uma estimativa de faixa, feita com descontos médios de mercado para o tipo de precatório que você informou. A proposta de verdade só sai depois da análise do processo: valor atualizado, fase, honorários, impostos e situação do ente devedor."],
+  ["Por que o comprador paga menos do que o valor do precatório?", "Porque ele paga hoje e só recebe quando o governo pagar, o que pode levar anos. O desconto (deságio) cobre esse tempo de espera e o risco de atraso. Por isso precatórios federais, que costumam ser pagos em dia, têm deságio menor que os de estados e municípios em atraso."],
+  ["O que muda entre precatório alimentar e comum?", "O alimentar vem de salários, aposentadorias, pensões e indenizações por morte ou invalidez, e tem preferência na fila de pagamento. Como tende a ser pago antes, o deságio costuma ser um pouco menor."],
+  ["Como funciona a venda na prática?", "A venda é feita por cessão de crédito, assinada em escritura pública no cartório de notas. Em seguida, a cessão é comunicada ao tribunal para que o pagamento futuro vá para o comprador. Na compra feita por empresa séria, o valor combinado é pago ao vendedor no ato da assinatura."],
+  ["Sou obrigado a vender depois de usar a calculadora?", "Não. Usar a calculadora ou receber uma proposta não cria nenhum compromisso. Você pode comparar com a previsão de pagamento do governo e decidir com calma. Desconfie de quem pede qualquer pagamento antecipado: isso é <a href=\"/golpe-do-precatorio\">golpe</a>."],
+];
+{
+  const UFOPTS = UFS.map((u) => `<option>${u}</option>`).join("");
+  const anos = []; for (let y = new Date().getFullYear(); y > new Date().getFullYear() - 15; y--) anos.push(y);
+  write("/calculadora-de-precatorio", layout({
+    pathName: "/calculadora-de-precatorio",
+    title: "Calculadora de Precatório: quanto vale o seu precatório à vista",
+    description: "Calcule o valor do seu precatório para venda antecipada: informe valor, ente devedor e ano e veja a faixa que pode receber à vista. Grátis.",
+    scripts: ["calculadora.js"],
+    ld: [faqLd(CALC_FAQ), { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Início", item: url("/") }, { "@type": "ListItem", position: 2, name: "Calculadora de precatório" }] }],
+    body: `<section class="hero calchero"><div class="wrap herogrid">
+  <div class="herotext">
+    <p class="kicker">Venda antecipada · cessão de crédito</p>
+    <h1>Calculadora de precatório: quanto vale o seu à vista?</h1>
+    <p class="lead">Informe o valor, quem deve pagar e o ano do seu precatório. A calculadora estima uma <b>faixa de valor</b> que você pode receber hoje, vendendo o precatório em vez de esperar o governo.</p>
+    <ul class="ticks"><li>Grátis e sem compromisso</li><li>União, DF, estados e municípios</li><li>Resultado em 1 minuto</li></ul>
+  </div>
+  <div class="sim calc" id="calc">
+    <div class="simhead"><span class="pill">Calculadora gratuita</span><h2>Quanto vale o seu precatório</h2></div>
+    <form class="cf1" novalidate>
+      <div class="field"><label for="cvalor">1. Valor atualizado do precatório</label><input id="cvalor" name="valor" inputmode="numeric" autocomplete="off" placeholder="R$ 0,00"><small class="hint">Está no ofício requisitório ou na consulta do processo.</small></div>
+      <div class="field"><label for="cente">2. Quem deve pagar (ente devedor)</label><select id="cente" name="ente"><option value="">Selecione</option><option value="uniao">União (federal, INSS)</option><option value="df">Distrito Federal</option><option value="goias">Estado de Goiás</option><option value="outro_estado">Outro estado</option><option value="municipio">Município</option></select></div>
+      <fieldset class="field"><legend>3. Natureza</legend><div class="chips">
+        <label><input type="radio" name="natureza" value="alimentar"><span>Alimentar</span></label>
+        <label><input type="radio" name="natureza" value="comum"><span>Comum</span></label></div>
+        <small class="hint">Alimentar: salário, aposentadoria, pensão. Comum: os demais.</small></fieldset>
+      <div class="field"><label for="cano">4. Ano de inscrição (expedição)</label><select id="cano" name="ano"><option value="">Selecione</option>${anos.map((y) => `<option>${y}</option>`).join("")}</select></div>
+      <div class="ferr" role="alert"></div>
+      <button class="btn btn-main" type="submit">Calcular</button>
+    </form>
+    <form class="cf2" novalidate hidden>
+      <p class="okline">Falta pouco! Para onde enviamos o resultado?</p>
+      <div class="field"><label for="cnome">Seu nome</label><input id="cnome" name="nome" autocomplete="name" placeholder="Nome completo"></div>
+      <div class="field"><label for="cwa">WhatsApp</label><input id="cwa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></div>
+      <div class="field"><label for="cuf">Estado onde fica o processo</label><select id="cuf" name="estado"><option value="">Selecione</option>${UFOPTS}</select></div>
+      <div class="hp" aria-hidden="true"><label>Não preencha<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="consent"><input type="checkbox" name="consent"> <span>Autorizo o contato e o compartilhamento dos meus dados com empresas parceiras compradoras de precatórios para receber uma proposta. <a href="/politica-de-privacidade" target="_blank">Política de privacidade</a>.</span></label>
+      <div class="ferr" role="alert"></div>
+      <button class="btn btn-main" type="submit">Ver o resultado</button>
+      <button type="button" class="linkbtn back">← Voltar</button>
+    </form>
+    <div class="cres" hidden tabindex="-1" aria-live="polite">
+      <p class="pill">Resultado</p>
+      <p class="faixa"></p>
+      <p class="det"></p>
+      <p class="aviso">Estimativa sem valor de proposta. O valor final depende da análise do processo.</p>
+      <a class="btn btn-wa" href="#" target="_blank" rel="noopener">${WA_SVG} Receber proposta pelo WhatsApp</a>
+      <p class="trust">🔒 Na venda, você assina uma <b>escritura de cessão no cartório</b> e recebe o pagamento <b>no ato da assinatura</b>. Ninguém cobra nada antes.</p>
+      <button type="button" class="btn btn-ghost again">Fazer novo cálculo</button>
+    </div>
+  </div>
+</div></section>
+<section class="wrap block narrow prose calcinfo">
+  <h2>Como o valor é calculado</h2>
+  <p>Quem compra um precatório paga à vista e só recebe quando o governo pagar. Por isso o preço tem um desconto, chamado <b>deságio</b>. A calculadora aplica uma faixa de deságio de acordo com três fatores:</p>
+  <ul>
+    <li><b>Quem deve pagar.</b> A União costuma pagar em dia, então o desconto é menor. Estados e municípios em atraso, ou no regime especial, têm desconto maior.</li>
+    <li><b>Natureza.</b> O precatório alimentar tem preferência na fila e tende a ser pago antes.</li>
+    <li><b>Antiguidade.</b> Quanto mais antigo, mais perto do pagamento e menor o desconto.</li>
+  </ul>
+  <p>O resultado é <b>valor × (1 − deságio)</b>, mostrado como uma faixa entre o cenário mais conservador e o mais favorável. Ele não é uma proposta: o valor final depende da análise do processo.</p>
+  <p>Antes de decidir, compare com a previsão de pagamento do governo no <a href="/quando-meu-precatorio-vai-ser-pago">simulador de prazo</a> e leia <a href="/vender-precatorio">quando vale a pena vender o precatório</a>.</p>
+  <h2>Perguntas frequentes</h2>
+  ${faq(CALC_FAQ)}
+  <h2>Leia também</h2>
+</section>
+<section class="wrap block"><div class="grid3">${["vender-precatorio", "golpe-do-precatorio", "correcao-do-precatorio"].filter((s) => postBy[s]).map((s) => card(postBy[s])).join("")}</div></section>`,
+  }));
+}
 
 // ---------- Lista de artigos ----------
 const usedCats = Object.keys(CATS).filter((c) => posts.some((p) => p.cat === c));
@@ -249,10 +329,11 @@ write("/sobre", layout({
 write("/politica-de-privacidade", layout({
   pathName: "/politica-de-privacidade", title: "Política de privacidade | Guia do Precatório",
   description: "Como o Guia do Precatório trata os dados enviados pelo formulário de análise gratuita.",
-  body: `<article class="wrap art"><header><h1>Política de privacidade</h1><p class="byline">Atualizada em ${fmtDate("2026-12-04")}</p></header>
+  body: `<article class="wrap art"><header><h1>Política de privacidade</h1><p class="byline">Atualizada em ${fmtDate("2026-12-14")}</p></header>
   <div class="prose">
   <p><b>Simulador.</b> As respostas do simulador ficam no seu navegador. Elas só são enviadas se você preencher o formulário de análise.</p>
   <p><b>Formulário de análise.</b> Coletamos nome, WhatsApp, tipo de ente devedor, estado, ano, faixa de valor, o resultado da simulação e, se você informar, o número do processo e se você é titular, herdeiro ou advogado. Registramos também a página de origem e parâmetros de campanha (UTM).</p>
+  <p><b>Calculadora de valor.</b> Para mostrar o resultado da calculadora, pedimos nome, WhatsApp e o estado do processo, além dos dados do precatório que você digitou (valor, ente devedor, natureza e ano). Se o processo for do Distrito Federal ou de Goiás, quem entra em contato é a ${esc(PARTNER)}. Se for de outro estado, os dados só são repassados a outra empresa compradora de precatórios parceira, para que ela faça uma proposta, conforme a autorização que você marcou.</p>
   <p><b>Para que usamos.</b> Para que a empresa parceira ${esc(PARTNER)} analise o seu precatório e fale com você pelo WhatsApp sobre a análise e uma eventual proposta de compra. A base legal é o seu consentimento, dado ao marcar a caixa do formulário (LGPD, art. 7º, I).</p>
   <p id="cookies"><b>Cookies e estatísticas.</b> Se você aceitar no aviso de cookies, usamos o Google Analytics para contar visitas, saber de onde elas vêm e quais páginas, simulações e cliques no WhatsApp acontecem. Os dados são estatísticos, sem nome ou telefone. Se você recusar, nada é enviado. Você pode mudar a escolha a qualquer momento em "Preferências de cookies", no rodapé.</p>
   <p><b>Com quem compartilhamos.</b> Somente com a empresa parceira acima e com os fornecedores de tecnologia que hospedam o site e o sistema de atendimento. Não vendemos seus dados.</p>

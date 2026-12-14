@@ -97,7 +97,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || "Erro ao enviar."); return j; }); });
   }
 
-  document.querySelectorAll(".sim").forEach(function (box) {
+  document.querySelectorAll(".sim:not(.calc)").forEach(function (box) {
     var f = box.querySelector(".simf"), res = box.querySelector(".simres"), lf = box.querySelector(".leadform");
     var ufrow = box.querySelector(".ufrow"), sim = null, st = {};
     f.addEventListener("change", function () { var e = f.elements.ente.value; ufrow.hidden = e !== "estadual" && e !== "municipal"; });

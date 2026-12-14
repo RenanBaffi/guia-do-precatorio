@@ -47,4 +47,4 @@ Você não paga nada em nenhuma etapa. Se alguém pedir dinheiro, é golpe.
 
 Pelo simulador do Guia você pode pedir uma análise gratuita, feita pela nossa parceira BSB Precatórios, que paga em até 7 dias úteis após a assinatura da cessão. Você não é obrigado a aceitar a proposta.
 
-[[CTA]]
+[[CALCULADORA]]

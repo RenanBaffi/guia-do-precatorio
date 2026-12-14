@@ -104,3 +104,21 @@ input,select{width:100%;height:50px;border:1.5px solid #d8d2c6;border-radius:12p
 .ckbar[hidden]{display:none}.ckbar p{margin:0;flex:1 1 280px}.ckbar a{color:#ffb08f}.ckbar div{display:flex;gap:8px}
 .ckbar button{border:0;border-radius:10px;padding:10px 16px;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer}.ckbar .ckok{background:#ff7a45;color:#fff}.ckbar .ckno{background:transparent;color:#eef5f3;border:1px solid rgba(255,255,255,.35)}
 @media(min-width:900px){.ckbar{bottom:22px;right:240px;left:22px;margin:0}}
+
+/* Calculadora de precatório */
+.calc .hint{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.calc input[name=valor]{font-size:20px;font-weight:600}
+.calc [aria-invalid=true]{border-color:#d9480f;box-shadow:0 0 0 3px rgba(217,72,15,.15)}
+.calc .cres{outline:none}
+.calc .faixa{font:600 24px/1.3 var(--serif);color:var(--ink);margin:8px 0}
+.calc .faixa b{color:var(--pine);white-space:nowrap}
+.calc .det{font-size:14px;color:var(--muted);margin:0 0 8px}
+.calc .aviso{font-size:13px;background:#fff4ee;border-left:4px solid var(--coral);border-radius:0 10px 10px 0;padding:10px 12px;margin:10px 0 14px}
+.calc .btn-wa{width:100%;display:flex;gap:8px;justify-content:center}
+.calc .trust{font-size:13.5px;color:var(--muted);margin:12px 0}
+.calc .btn-ghost{width:100%;background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.calc .linkbtn.back{display:block;margin:10px auto 0}
+.calc .cf2 .btn-main{width:100%}
+.calcinfo{padding-top:8px}
+.calccta{background:linear-gradient(135deg,var(--pine),var(--pine2))}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
