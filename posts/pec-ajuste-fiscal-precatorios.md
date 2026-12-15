@@ -5,10 +5,13 @@ seo: PEC do ajuste fiscal e precatórios - o que muda (2026)
 keyword: PEC ajuste fiscal precatórios
 art: balanca
 cat: federal
+updated: 2026-12-14
 date: 2026-12-07
 order: 50
-related: precatorio-federal,quando-meu-precatorio-vai-ser-pago,golpe-do-precatorio
+related: emenda-143-precatorios,precatorio-federal,quando-meu-precatorio-vai-ser-pago
 ---
+> **Atualização de 14/12/2026:** a PEC foi aprovada pelo Senado (10/12) e pela Câmara (11/12) e promulgada em 11 de dezembro como **Emenda Constitucional 143/2026**. O texto final traz revisão de regularidade no CNJ, câmara de conciliação com desconto para precatórios federais de elevado valor e compensação com estados e municípios. Veja o que mudou em [Emenda 143 e precatórios: o que muda para quem tem a receber](/emenda-143-precatorios). O texto abaixo foi escrito em 7/12, antes da votação.
+
 O governo federal anunciou, no começo de dezembro de 2026, uma **PEC de ajuste fiscal** que inclui mudanças nas regras de pagamento de **precatórios**. Até a data deste artigo, o texto não tinha sido divulgado, e as notícias falam apenas em "mecanismos para limitar" esses pagamentos, sem detalhar como. Por isso, ainda não dá para dizer se o seu precatório será afetado. Uma PEC só muda alguma coisa depois de aprovada pelo Congresso e promulgada.
 
 Abaixo, o que já se sabe, o que ainda está em aberto e como acompanhar sem cair em boato.
@@ -66,18 +69,18 @@ Para estados e municípios, continuam valendo as regras da EC 136/2025 (correç�
 3. **Cuidado com golpes.** Momentos de incerteza atraem golpistas que oferecem "garantir o pagamento antes da PEC" mediante taxa. O tribunal nunca cobra para liberar precatório. Veja [como reconhecer o golpe do precatório](/golpe-do-precatorio).
 4. **Acompanhe fontes oficiais**, como os sites do Senado e da Câmara, e o seu advogado.
 
-Vamos atualizar este artigo assim que o texto da PEC for protocolado e divulgado.
+O texto já foi aprovado e promulgado. As regras finais estão em [Emenda 143 e precatórios](/emenda-143-precatorios).
 
 ## Perguntas frequentes
 
 ### A PEC do ajuste fiscal já está valendo?
-Não. Até 7 de dezembro de 2026, o texto ainda estava sendo enviado ao Congresso. Uma PEC precisa ser aprovada em dois turnos na Câmara e no Senado, por 3/5 dos votos, e depois promulgada. Até lá, valem as regras atuais.
+Sim. Ela foi aprovada pelo Congresso e promulgada em 11 de dezembro de 2026 como Emenda Constitucional 143. Parte das regras sobre precatórios ainda depende de atos do governo e do CNJ. Veja os detalhes em [Emenda 143 e precatórios](/emenda-143-precatorios).
 
 ### A PEC vai atrasar o pagamento do meu precatório?
 Ainda não é possível saber. As notícias falam em limitar pagamentos de precatórios, mas não dizem como, nem para quem. O detalhe só vai aparecer quando o texto oficial for publicado.
 
 ### Os precatórios federais de 2027 continuam no orçamento?
-Pela regra em vigor, sim: os apresentados até 1º de fevereiro de 2026 estão na proposta de orçamento de 2027. Se a PEC mudar algo, vamos atualizar este guia.
+Pela regra geral, sim: os apresentados até 1º de fevereiro de 2026 estão no orçamento de 2027. A Emenda 143 permite que a União peça, em até 30 dias da publicação, a verificação de precatórios já apresentados, o que suspende o pagamento deles até a decisão do CNJ.
 
 ### Devo vender meu precatório por causa da PEC?
 Essa decisão depende da sua situação e não deve ser tomada por pressão. Compare o valor oferecido com o que você receberia esperando e confira o prazo provável no [simulador](/quando-meu-precatorio-vai-ser-pago).
