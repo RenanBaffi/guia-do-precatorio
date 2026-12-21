@@ -6,10 +6,13 @@ keyword: cessão de precatório passo a passo
 art: documento
 cat: venda
 date: 2026-12-14
+updated: 2026-12-21
 order: 56
-related: vender-precatorio,desagio-precatorio,golpe-do-precatorio
+related: resolucao-cnj-705-cessao-precatorio,vender-precatorio,desagio-precatorio
 ---
 A **cessão de precatório** é o nome jurídico da [venda do precatório](/vender-precatorio). O credor transfere o crédito a outra pessoa ou empresa, recebe à vista e o comprador passa a esperar o pagamento do governo. A Constituição permite a cessão sem concordância do devedor (art. 100, § 13). Para valer perante o governo, basta comunicá-la por petição ao tribunal de origem e ao ente devedor (art. 100, § 14).
+
+**Atualização de 21/12/2026:** desde 17 de dezembro de 2026 vale a Resolução CNJ 705, que exige **escritura pública** em todo o país, com preço e deságio informados, e cria novas etapas de registro e homologação. Veja os detalhes em [Resolução CNJ 705: as novas regras para vender precatório](/resolucao-cnj-705-cessao-precatorio).
 
 ## O que diz a lei
 
@@ -24,9 +27,9 @@ A **cessão de precatório** é o nome jurídico da [venda do precatório](/vend
 1. **Análise gratuita.** Antes, veja se vender compensa no seu caso: compare a [previsão de pagamento do governo](/quando-meu-precatorio-vai-ser-pago) com o [deságio](/desagio-precatorio) proposto. A empresa confere o processo, o valor atualizado, a posição na fila e se há pendências (penhora, discussão de cálculo, herdeiros).
 2. **Proposta por escrito.** Precisa trazer o valor líquido, a data e a forma de pagamento, e quem paga o cartório.
 3. **Envio dos documentos.** Veja a lista abaixo.
-4. **Escritura pública de cessão.** É assinada em cartório de notas, presencialmente ou de forma eletrônica, conforme o cartório.
+4. **Escritura pública de cessão.** É obrigatória desde 17/12/2026 (Resolução CNJ 705). É assinada pessoalmente pelo vendedor em cartório de notas, presencialmente ou de forma eletrônica, e precisa mostrar o preço, o deságio em reais e em percentual e o valor líquido que você recebe.
 5. **Pagamento.** O valor vai para a sua conta na data prevista na escritura. Prefira propostas em que o pagamento acontece na assinatura ou logo depois, com data escrita.
-6. **Comunicação ao tribunal.** Uma petição informa a cessão no processo, e o juízo da execução registra o novo titular e avisa o tribunal e o devedor.
+6. **Registro, comunicação e homologação.** A cessão é comunicada no processo e ao ente devedor e homologada pelo tribunal, que só então registra o novo titular. Quando a Central Nacional de Cessões do CNJ estiver funcionando, o registro passará por ela.
 
 [[CTA]]
 
@@ -63,6 +66,9 @@ Se o titular faleceu, os herdeiros também podem ceder o precatório. Em geral, 
 
 ### A cessão de precatório precisa de autorização do governo?
 Não. A Constituição permite a cessão sem concordância do devedor. Ela só precisa ser comunicada ao tribunal e ao ente devedor, por petição, para produzir efeitos.
+
+### A cessão de precatório pode ser feita por contrato particular?
+Não para vendas feitas a partir de 17 de dezembro de 2026. Pela Resolução CNJ 705, só a escritura pública permite trocar o titular no processo e pagar ao comprador.
 
 ### Quem paga o cartório na cessão de precatório?
 Depende da proposta. Em muitas operações o comprador arca com os custos da escritura, mas isso precisa estar escrito na proposta antes da assinatura.
