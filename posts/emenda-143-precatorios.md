@@ -6,6 +6,7 @@ keyword: EC 143 precatórios o que muda
 art: balanca
 cat: federal
 date: 2026-12-14
+updated: 2026-12-21
 order: 50
 related: precatorio-federal,quando-meu-precatorio-vai-ser-pago,vender-precatorio
 ---
@@ -45,6 +46,8 @@ Na transição, a União tem **30 dias a partir da publicação** (até meados d
 - irregularidade na identificação do beneficiário.
 
 Depois disso, o Judiciário tem 60 dias para reapresentar a lista de precatórios ao governo.
+
+**Atualização de 21/12/2026:** o CNJ criou, pela Resolução 716, de 18 de dezembro, a Câmara de Conformidade de Precatórios, que julga esses pedidos. O credor é ouvido e tem 5 dias úteis para se manifestar, e quem já está na fila não perde a posição durante a suspensão. Veja como funciona em [Câmara de Conformidade de Precatórios](/camara-de-conformidade-precatorios).
 
 [[CTA]]
 
