@@ -6,6 +6,7 @@ keyword: vender precatório DF
 art: moedas
 cat: venda
 date: 2026-12-14
+updated: 2026-12-28
 order: 52
 related: vender-precatorio,cessao-de-precatorio,desagio-precatorio
 ---
@@ -24,6 +25,8 @@ No Distrito Federal existem dois tipos principais de precatório, e a decisão d
 | Previsibilidade | Baixa: depende dos repasses do GDF | Alta: a União costuma pagar em dia |
 
 Segundo o [TJDFT](https://www.tjdft.jus.br/consultas/precatorios/perguntas-frequentes), o Distrito Federal e seus entes estão no **regime especial**. Nele, o GDF deposita todo mês uma parte da receita numa conta do tribunal, e os precatórios são pagos pela **ordem cronológica**. Por isso não existe uma data certa para o seu sair. Duas exceções: a **CAESB** e a **TERRACAP** seguem o regime geral, com prazo definido.
+
+Desde dezembro de 2026, os valores de precatórios, RPVs e depósitos judiciais que o TJDFT mantinha no BRB passam para uma estatal do DF, com a Caixa como agente pagador. A fila não muda, mas o saque pode demorar até a transferência ser formalizada. Veja os detalhes em [precatório no BRB e a MP 1.408](/precatorio-brb-caixa).
 
 ## Quanto tempo leva para vender
 
